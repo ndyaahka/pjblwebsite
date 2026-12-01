@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pemesanan - Floreva</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <header class="hero-section" style="background-image: url('images/lilyhero.jpg');">
+    <div class="navbar-wrapper">
+      <nav class="navbar" aria-label="Navigasi Utama">
+        <a href="index.html" class="logo">
+          <img src="images/logoFloreva.png" alt="Logo Floreva Flower Shop">
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="hero-container" style="text-align: center; justify-content: center;">
+      <div class="hero-text">
+        <h1>Formulir Pemesanan Buket</h1>
+        <p style="margin: 0 auto;">Silakan lengkapi data diri dan detail buket pilihanmu di bawah ini.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-section" style="margin-top: 50px;">
+      <h2 class="form-title">Detail <span>Pemesanan</span> Buket</h2>
+      <form action="#" onsubmit="showNotification(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pemesan">Nama Pemesan</label>
+            <input type="text" id="pemesan" name="pemesan" placeholder="Masukkan nama lengkap" required>
+          </div>
+          <div class="form-group">
+            <label for="email-pemesan">Email</label>
+            <input type="email" id="email-pemesan" name="email" placeholder="nama@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telepon">Nomor WhatsApp</label>
+            <input type="tel" id="telepon" name="telepon" placeholder="081234567890" required>
+          </div>
+          <div class="form-group">
+            <label for="pilih-produk">Pilih Buket Bunga</label>
+            <select id="pilih-produk" name="produk" required>
+              <option value=""> Pilih Rangkaian Buket </option>
+              <option value="dearly-yours">Dearly Yours - Rp150.000,00</option>
+              <option value="sweetest-regards">Sweetest Regards - Rp215.000,00</option>
+              <option value="blush-reverie">Blush Reverie - Rp350.000,00</option>
+              <option value="joyful-chapter">Joyful Chapter - Rp395.000,00</option>
+              <option value="golden-hour">Golden Hour - Rp400.000,00</option>
+              <option value="lavender-haze">Lavender Haze - Rp550.000,00</option>
+              <option value="request">Custom Buket - Tulis keinginan buket pada kolom catatan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ucapan">Isi Kartu Ucapan & Permintaan Khusus</label>
+          <textarea id="ucapan" name="ucapan" placeholder="Tuliskan ucapan selamat / custom buket yang diinginkan..." required></textarea>
+        </div>
+
+        <div id="form-notification" class="notification-box" style="display: none;">
+         Terima kasih! Pesananmu telah berhasil dikirim.
+        </div>
+
+        <button type="submit" class="btn-submit">Kirim Pesanan Sekarang</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="images/logoFlorevaFooter.png" alt="Logo Floreva Flower Shop">
+        </a>
+        <p>Merangkai cerita indah di setiap kelopak bunga.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kunjungi Kami</h4>
+        <ul>
+          <li>Jl. Anggrek Bulan No. 8,</li>
+          <li>Kec. Banjarsari,</li>
+          <li>Surakarta</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Jam Buka</h4>
+        <ul>
+          <li>Setiap Hari pukul</li>
+          <li>09.00 - 20.00 WIB</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Floreva Flower Shop. Seluruh Hak Cipta Dilindungi.
+    </div>
+  </footer>
+
+  <script>
+    function showNotification(event) {
+      event.preventDefault(); // Mencegah halaman reload atau pindah ke 404.html
+      
+      const notif = document.getElementById('form-notification');
+      notif.style.display = 'block'; // Memunculkan kotak notifikasi
+      
+      event.target.reset(); // Mengosongkan form kembali
+      
+      // Notifikasi otomatis hilang setelah 4 detik
+      setTimeout(() => {
+        notif.style.display = 'none';
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
